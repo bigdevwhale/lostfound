@@ -10,9 +10,7 @@
 
 </div>
 
-You are the new clerk at the city lost & found bureau, and Badger, an old basset hound, is there to help. Every day a letter comes in: a conductor left her things in the station's left-luggage room, a cabin boy dropped everything in the captain's cabin, a student lost hers in the potions classroom. You open the place, read the tags and search.
-
-The things are painted right into the picture, not stuck on top, and every order lays them out anew, so the same room plays differently each time.
+You are the new clerk at the city lost & found bureau, and Badger, an old basset hound, is there to help. Every day a letter comes in: a conductor left her things in the station's left-luggage room, a cabin boy dropped everything in the captain's cabin, a student lost hers in the potions classroom. You go there, read the tags and search.
 
 No ads, no purchases, no internet.
 
