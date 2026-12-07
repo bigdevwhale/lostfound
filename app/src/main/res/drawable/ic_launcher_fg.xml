@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A paper luggage tag on a twine loop, with a red "found" mark: the bureau's tag. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="-14" android:pivotX="54" android:pivotY="54">
+        <!-- twine -->
+        <path android:strokeColor="#C9A86E" android:strokeWidth="2.2" android:strokeLineCap="round"
+            android:pathData="M54,38 C46,30 44,24 50,20 C56,17 62,22 58,30" />
+        <!-- tag body -->
+        <path android:fillColor="#EFE4CC"
+            android:pathData="M44,34 L64,34 L74,46 L74,82 Q74,86 70,86 L38,86 Q34,86 34,82 L34,46 Z" />
+        <path android:fillColor="#00000000" android:strokeColor="#B9A27C" android:strokeWidth="1"
+            android:pathData="M38,56 L70,56 M38,64 L70,64 M38,72 L62,72" />
+        <!-- eyelet -->
+        <path android:fillColor="#3A2A1E" android:pathData="M54,42 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0" />
+        <path android:fillColor="#00000000" android:strokeColor="#C8962E" android:strokeWidth="1.6"
+            android:pathData="M54,42 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+        <!-- red stamp tick -->
+        <path android:fillColor="#00000000" android:strokeColor="#962620" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M42,66 L51,75 L67,55" />
+    </group>
+</vector>

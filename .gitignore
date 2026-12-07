@@ -1,0 +1,18 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+*.keystore
+*.jks
+__pycache__/
+# the art pipeline's working files: Codex pictures, patches and logs (several GB); the app ships its own packed copy in assets
+/art/
+/design/
+/tools/models/
