@@ -118,7 +118,7 @@ fun HomeScreen(worlds: Worlds, profile: Profile, onToday: () -> Unit, onBoard: (
             Image(dog, null, Modifier.align(Alignment.BottomEnd).padding(end = 10.dp).size(150.dp).offset(y = 16.dp))
             PaperSlip(Modifier.align(Alignment.BottomStart).padding(start = 16.dp).width(220.dp).tap(onToday), tilt = -3f) {
                 Label(L("Заказ дня", "Today's order"))
-                Text(today.place, fontFamily = Serif, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = C.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(today.place, fontFamily = Serif, fontWeight = FontWeight.Bold, fontSize = if (today.place.length > 18) 14.sp else 16.sp, lineHeight = 17.sp, color = C.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 HandText(today.clients.first().who, 18)
             }
         }

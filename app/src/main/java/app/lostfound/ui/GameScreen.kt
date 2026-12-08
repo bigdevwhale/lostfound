@@ -89,6 +89,7 @@ import app.lostfound.data.World
 import app.lostfound.data.Worlds
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.navigationBars
 import app.lostfound.data.Award
 import app.lostfound.data.OrderResult
 import app.lostfound.game.FAST_SECONDS
@@ -168,7 +169,10 @@ private fun GameBoard(state: GameState, worlds: Worlds, order: Int, skipIntro: B
         // the receipt covers the top and the tags the bottom: the scene starts fitted between them and may slide that far,
         // so nothing stays hidden under them; pinching in goes up to 3.4x of a full-height scene
         val topPad = WindowInsets.statusBars.getTop(density) + with(density) { 92.dp.toPx() }
-        val botPad = with(density) { 200.dp.toPx() }
+        // the phone's own buttons at the bottom (#2, #3): the tags and all above them stand over them, not under
+        val navPx = WindowInsets.navigationBars.getBottom(density).toFloat()
+        val nav = with(density) { navPx.toDp() }
+        val botPad = with(density) { 200.dp.toPx() } + navPx
         val minScale = (vh - topPad - botPad) / SCENE_H
         val maxScale = vh / SCENE_H * 3.4f
         var s by remember { mutableStateOf(minScale) }
@@ -185,7 +189,7 @@ private fun GameBoard(state: GameState, worlds: Worlds, order: Int, skipIntro: B
             s = ns; ox = c.x - wx * ns; oy = c.y - wy * ns; clamp()
         }
         // tag geometry, shared by the tag strip and the flying finds
-        val stripH = with(density) { 210.dp.toPx() }
+        val stripH = with(density) { 210.dp.toPx() } + navPx
         val side = with(density) { 6.dp.toPx() }
         val tagW = (vw - side * 2 - with(density) { 12.dp.toPx() }) / 3
         val tagH = tagW * 282f / 300f
@@ -303,7 +307,7 @@ private fun GameBoard(state: GameState, worlds: Worlds, order: Int, skipIntro: B
         }
 
         // ---------- the dog and the lantern ----------
-        Column(Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = 222.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = 222.dp + nav), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(64.dp)
                 .graphicsLayer { alpha = if (state.hints > 0) 1f else .55f }
                 .tap {
@@ -338,11 +342,11 @@ private fun GameBoard(state: GameState, worlds: Worlds, order: Int, skipIntro: B
         if (comboShown >= 2) key(state.lastFind) {
             val sc = remember { Animatable(2.2f) }
             LaunchedEffect(Unit) { sc.animateTo(1f, spring(.45f, 600f)) }
-            Stamp(stampFrame, "×$comboShown", Modifier.align(Alignment.BottomEnd).padding(end = 80.dp, bottom = 300.dp).size(86.dp, 42.dp).rotate(-12f).scale(sc.value), 22)
+            Stamp(stampFrame, "×$comboShown", Modifier.align(Alignment.BottomEnd).padding(end = 80.dp, bottom = 300.dp + nav).size(86.dp, 42.dp).rotate(-12f).scale(sc.value), 22)
         }
 
         // ---------- Badger speaking ----------
-        AnimatedVisibility(say != null, Modifier.align(Alignment.BottomStart).padding(bottom = 206.dp), enter = slideInHorizontally { -it } + fadeIn(), exit = slideOutHorizontally { -it } + fadeOut()) {
+        AnimatedVisibility(say != null, Modifier.align(Alignment.BottomStart).padding(bottom = 206.dp + nav), enter = slideInHorizontally { -it } + fadeIn(), exit = slideOutHorizontally { -it } + fadeOut()) {
             Row(verticalAlignment = Alignment.Bottom) {
                 Image(dogs[if (ring != null) 2 else 3], null, Modifier.size(118.dp))
                 Box(Modifier.padding(bottom = 70.dp).widthIn(max = 210.dp).shadow(3.dp, RoundedCornerShape(12.dp)).background(C.paper, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 6.dp)) {
@@ -352,7 +356,7 @@ private fun GameBoard(state: GameState, worlds: Worlds, order: Int, skipIntro: B
         }
 
         // ---------- tag strip ----------
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(210.dp)
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(210.dp + nav)
             .background(Brush.verticalGradient(listOf(Color(0x001E1812), Color(0x991E1812), Color(0xE01E1812))))) {
             Canvas(Modifier.fillMaxWidth().height(26.dp)) {
                 val p = Path().apply { moveTo(-5f, 4.dp.toPx()); quadraticTo(size.width * .25f, 16.dp.toPx(), size.width / 2, 9.dp.toPx()); quadraticTo(size.width * .75f, 2.dp.toPx(), size.width + 5, 4.dp.toPx()) }

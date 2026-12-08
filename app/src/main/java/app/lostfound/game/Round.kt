@@ -20,18 +20,20 @@ object Rounds {
 
     /**
      * Picks five single items and one pair and a free painted spot for each; the other items go wherever a
-     * painted spot is still free. Layers never overlap, so each tap belongs to one thing.
+     * painted spot is still free. Layers never overlap, so each tap belongs to one thing. A spot painted too small to
+     * make out (a pen a few pixels wide, #2) is never asked for; the thing may still lie there for the eye.
      */
     fun make(patches: List<Patch>, rnd: Random = Random.Default): Layout {
         val byItem = patches.groupBy { it.item }
+        val seen = patches.filter { it.w * it.h >= TINY }.groupBy { it.item }
         repeat(120) {
             val items = byItem.keys.shuffled(rnd)
-            val pairId = items.firstOrNull { id -> byItem.getValue(id).let { ps -> ps.any { a -> ps.any { b -> a != b && !overlap(a, b) } } } }
-            val singles = items.filter { it != pairId }.take(5)
+            val pairId = items.firstOrNull { id -> seen[id].orEmpty().let { ps -> ps.any { a -> ps.any { b -> a != b && !overlap(a, b) } } } }
+            val singles = items.filter { it != pairId && it in seen }.take(5)
             if (singles.size < 5) return@repeat
             val placed = mutableListOf<Patch>()
-            fun put(id: String): Boolean {
-                val free = byItem.getValue(id).filter { p -> placed.none { overlap(it, p) } }
+            fun put(id: String, from: Map<String, List<Patch>> = seen): Boolean {
+                val free = from.getValue(id).filter { p -> placed.none { overlap(it, p) } }
                 if (free.isEmpty()) return false
                 placed += free.random(rnd)
                 return true
@@ -39,7 +41,7 @@ object Rounds {
             var ok = pairId == null || (put(pairId) && put(pairId))
             for (id in singles) if (ok) ok = put(id)
             if (!ok) return@repeat
-            for (id in items) if (id != pairId && id !in singles) put(id)
+            for (id in items) if (id != pairId && id !in singles) put(id, byItem)
             val kinds = listOf(Kind.NAME, Kind.NAME, Kind.SIL, Kind.SIL, Kind.RIDDLE).shuffled(rnd)
             val targets = singles.mapIndexed { i, id -> Target(id, kinds[i], 1) } + listOfNotNull(pairId?.let { Target(it, Kind.PAIR, 2) })
             val gold = if (rnd.nextDouble() < GOLD_CHANCE) rnd.nextInt(placed.size) else -1
@@ -47,6 +49,9 @@ object Rounds {
         }
         error("no layout for ${patches.size} patches")
     }
+
+    /** Smallest painted spot, in scene pixels, that a tag may ask for. */
+    const val TINY = 1500
 
     fun overlap(a: Patch, b: Patch) = !(a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y)
 }

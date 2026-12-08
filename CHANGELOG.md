@@ -6,6 +6,18 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.0.1] - 2026-12-08
+
+- The tags under the scene sit above the navigation bar, so the bottom row is not hidden (#3, #2).
+- Things painted too small to make out, like the fountain pen at the station, are no longer asked for (#2).
+- A long place name in today's order fits on the letter (#1).
+
+<!-- tg
+«Бюро находок» 1.0.1: нижний ряд бирок больше не прячется под полосой навигации.
+Совсем крошечные вещи вроде перьевой ручки на вокзале больше не загадываются.
+Длинное название места в заказе дня теперь помещается целиком.
+-->
+
 ## [1.0.0] - 2026-12-07
 
 - First release: a hidden-object game at the city lost & found bureau, with Badger the basset hound for hints.
